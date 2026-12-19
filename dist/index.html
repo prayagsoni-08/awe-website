@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>awe — Keep what you learn.</title>
+<meta name="description" content="Save explanations, equations, code and diagrams in a personal, local-first knowledge library. Free and open source for Windows, with a Microsoft Edge extension.">
+<meta name="theme-color" content="#101310"><meta property="og:title" content="awe — Keep what you learn."><meta property="og:description" content="Your useful discoveries, away from the endless tabs. A free, local-first knowledge library."><meta property="og:type" content="website">
+<link rel="icon" href="assets/awe-icon.png" type="image/png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav-wrap">
+ <nav class="nav page" aria-label="Main navigation">
+  <a href="#" class="wordmark" aria-label="awe home"><img src="assets/awe-icon.png" alt="" width="38" height="38">awe<span>.</span></a>
+  <div class="nav-links" id="navigation"><a href="#workflow">How it works</a><a href="#features">Features</a><a href="#install">Install</a></div>
+  <div class="nav-actions"><a class="nav-github" href="https://github.com/prayagsoni-08/awe" target="_blank" rel="noopener">GitHub</a><a class="button small primary" href="#install">Get awe</a></div>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+ </nav>
+</header>
+<main id="main">
+<section class="hero">
+ <div class="hero-inner page">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="release-dot"></span> Open source · v1.0.0</p>
+   <h1><span class="headline-line">Keep what</span><span class="headline-line">you <em>learn.</em></span></h1>
+   <p class="hero-description">The explanation you finally understood. The equation you’ll need tomorrow. The code that just works. Save it all in a knowledge library that lives on your computer.</p>
+   <div class="hero-actions"><a class="button primary" href="#install"><span class="windows" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Download for Windows</a><a class="button secondary" href="#workflow">Try a capture</a></div>
+   <p class="platform-note">Windows 10/11 (x64) · Free · Open source</p><p class="platform-note platform-more"><a href="#platforms">Using macOS or Linux?</a></p>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow" aria-hidden="true"></div>
+    <div class="capture-slip"><span class="slip-heading">The web is temporary.</span><span class="slip-line">Your knowledge doesn't have to be.</span><span class="slip-mark">✳</span></div>
+    <figure class="app-window hero-tour">
+     <div class="window-bar"><span class="window-title"><img src="assets/awe-icon.png" alt="" width="18" height="18"> awe</span><span class="tour-label">Product walkthrough</span></div>
+     <div class="tour-media"><video id="product-tour" muted playsinline loop preload="metadata" aria-label="Ten-second animated tour showing actual saved math and grouped notes"><source src="assets/product-tour.mp4" type="video/mp4"><img src="assets/technical-reader.png" alt="awe technical reader showing mathematical notation" width="1320" height="660"></video><div class="tour-progress" aria-hidden="true"><span id="tour-progress"></span></div></div>
+     <figcaption class="tour-controls"><div><strong id="tour-scene">Read a saved explanation</strong><span>10-second tour · real product screenshots</span></div><button class="tour-toggle" id="tour-toggle" type="button" aria-label="Play product tour"><span id="tour-toggle-icon" class="play-icon" aria-hidden="true"></span><span id="tour-toggle-label">Play</span></button></figcaption>
+    </figure>
+    <div class="visual-foot"><span>Read &amp; organize your saved knowledge.</span><button type="button" class="text-button screenshot-button" data-image="assets/technical-reader.png" data-caption="awe's actual technical reader" aria-label="View full original screenshot">Full screenshot</button></div>
+  </div>
+ </div>
+ <div class="promise-band page"><span>Built for <strong>students, developers and researchers.</strong></span><div class="promise-items"><span>Equations</span><span>Code</span><span>Diagrams</span><span>AI answers</span><span>Articles</span></div></div>
+</section>
+<section class="workflow paper-section" id="workflow">
+ <div class="page">
+  <div class="section-heading">
+   <div><p class="kicker">From discovery to knowledge</p><h2><span class="headline-line">Don't just bookmark it.</span><span class="headline-line">Make it <em>yours.</em></span></h2></div>
+   <p>A link is easy to lose, and a screenshot is hard to search. awe keeps supported rich content readable, organized and close at hand.</p>
+  </div>
+  <div class="demo">
+   <div class="demo-toolbar"><div><strong>Try a capture</strong><small>Interactive example — no installation needed</small></div><button type="button" class="quiet" id="reset-demo">Reset demo</button></div>
+   <div class="demo-inner">
+    <div class="source">
+     <div class="pane-top"><span>FROM THE WEB</span><span class="source-origin">Sample content</span></div>
+     <div class="topic-tabs" role="group" aria-label="Choose sample content">
+      <button type="button" class="topic active" data-topic="math" aria-pressed="true">Equation</button><button type="button" class="topic" data-topic="code" aria-pressed="false">C++ code</button><button type="button" class="topic" data-topic="web" aria-pressed="false">Explanation</button>
+     </div>
+     <div class="example-content" id="source-example"></div>
+     <button class="button primary save-example" type="button" id="save-example"><span aria-hidden="true">+</span> Save to awe</button>
+    </div>
+    <div class="transfer" aria-hidden="true"><span>→</span></div>
+    <div class="destination">
+     <div class="pane-top"><span>YOUR DEMO LIBRARY</span><span id="save-count">0 saved</span></div>
+     <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="library-search" placeholder="Find a saved example" aria-label="Find a saved example"></label>
+     <div class="saved-content" id="saved-content"><div class="empty-library"><img src="assets/awe-icon.png" width="52" height="52" alt=""><strong>Nothing lost. Nothing saved.</strong><span>Capture an example to see it here.</span></div></div>
+    </div>
+   </div>
+   <p class="demo-status" id="demo-status" aria-live="polite">This is a hands-on illustration of the capture and retrieval workflow, not the full desktop app.</p>
+  </div>
+  <div class="workflow-caption">
+ <div><span class="workflow-icon capture-icon" aria-hidden="true"><i></i></span><div><strong>Capture.</strong><span>Select only the useful part.</span></div></div>
+ <div><span class="workflow-icon keep-icon" aria-hidden="true"><i></i></span><div><strong>Keep.</strong><span>Read supported formatting later.</span></div></div>
+ <div><span class="workflow-icon find-icon" aria-hidden="true"><i></i></span><div><strong>Find.</strong><span>Search and group your saves.</span></div></div>
+ </div>
+ </div>
+</section>
+<section class="features" id="features">
+ <div class="page">
+  <div class="feature-intro"><p class="kicker">For curious minds</p><h2><span class="headline-line">A library for the way</span><span class="headline-line">you actually learn.</span></h2></div>
+  <div class="feature-row">
+   <div class="feature-copy"><span class="feature-tag">Rich reader</span><h3>Keep the meaning,<br>not just the words.</h3><p>Read captured explanations with code formatting, tables, mathematical notation and supported diagrams. Stay with the idea instead of reconstructing it from scattered notes.</p><p class="fine">Some websites restrict capture or use custom rendering. Exact reproduction isn't guaranteed.</p></div>
+   <figure class="feature-figure reader-figure"><button class="screenshot-button feature-crop reader-crop" data-image="assets/technical-reader.png" data-caption="Technical reader with mathematical notation" aria-label="View full technical reader screenshot"><img src="assets/technical-reader.png" alt="Close-up of the probability formulas and study notes in the awe rich reader" width="1320" height="660" loading="lazy"></button><figcaption><strong>Saved probability &amp; logic reference</strong><span>View full screenshot</span></figcaption></figure>
+  </div>
+  <div class="feature-row reverse">
+   <div class="feature-copy"><span class="feature-tag">Personal library</span><h3>Give discoveries<br>a place to live.</h3><p>Build groups for subjects and projects. Drag saves between them, pin the important ones, favorite useful references, and search whenever you need them.</p><p class="fine">Deleted items can be restored from Trash until you permanently remove them.</p></div>
+   <figure class="feature-figure library-figure"><button class="screenshot-button feature-crop library-crop" data-image="assets/groups-expanded.png" data-caption="Named groups, pinned notes and saved study material" aria-label="View full library organization screenshot"><img src="assets/groups-expanded.png" alt="Close-up of the Electronics group, a pinned Logic gates note and K-map note in the awe desktop library" width="1320" height="720" loading="lazy"></button><figcaption><strong>Electronics group &amp; pinned notes</strong><span>View full screenshot</span></figcaption></figure>
+  </div>
+  <div class="feature-row shortcuts-row">
+   <div class="feature-copy"><span class="feature-tag">Keyboard first</span><h3>Stay in the flow.</h3><p>Capture a thought, a code snippet or the visible portion of a PDF without interrupting your work. Navigate your library with the keyboard.</p><a class="text-link" href="https://github.com/prayagsoni-08/awe#shortcuts" target="_blank" rel="noopener">All keyboard shortcuts</a></div>
+   <div class="shortcut-sheet"><div><span>Save selected web content</span><span class="key-group"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div><div><span>Capture a visible browser region</span><span class="key-group"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd></span></div><div><span>Search your desktop library</span><span class="key-group"><kbd>Ctrl</kbd><kbd>K</kbd></span></div><div><span>Full-screen reader</span><span class="key-group"><kbd>F11</kbd></span></div></div>
+  </div>
+ </div>
+</section>
+<section class="privacy">
+ <div class="page privacy-inner">
+  <div class="privacy-art" aria-hidden="true"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="privacy-core"><img src="assets/awe-icon.png" width="128" height="128" alt=""></div><span class="orbit-label local-label">Your device</span><span class="orbit-label library-label">Your library</span></div>
+  <div><p class="kicker">Local first. By design.</p><h2><span class="headline-line">Your knowledge.</span><span class="headline-line">Your computer.</span></h2><p>There is no awe account and no cloud sync service. Your saved library is stored on your device in SQLite, and the extension talks to your desktop app locally.</p><p class="fine">Local does not mean encrypted: protect your device and backups. Notes are not encrypted by awe.</p><a class="text-link" href="https://github.com/prayagsoni-08/awe/blob/main/PRIVACY.md" target="_blank" rel="noopener">Read the privacy policy</a></div>
+ </div>
+</section>
+<section class="install paper-section" id="install">
+ <div class="page">
+  <div class="section-heading"><div><p class="kicker">Available today</p><h2><span class="headline-line">Make room for</span><span class="headline-line">what matters.</span></h2></div><p>Start with the Windows desktop app, then connect your browser extension. Both are free and open source.</p></div>
+  <div class="install-panel">
+   <div class="install-desktop">
+    <div class="step-label"><span>01</span> Desktop application</div><h3>Get awe for Windows</h3><p>Windows 10/11 x64 installer · v1.0.0 · 106 MB</p>
+    <a class="button primary dark-button" href="https://github.com/prayagsoni-08/awe/releases/download/v1.0.0/awe-Setup-1.0.0-x64.exe"><span class="windows" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Download installer</a>
+    <p class="install-note">The installer is unsigned. Windows may show a publisher warning. Verify the SHA-256 checksum before deciding whether to run it.</p>
+    <div class="checksum-section"><details><summary>Verify your download</summary><p>In PowerShell, from the download folder, run:</p><div class="copy-row"><code id="checksum-command">Get-FileHash .\awe-Setup-1.0.0-x64.exe -Algorithm SHA256</code><button type="button" class="quiet copy-command" data-copy="checksum-command">Copy</button></div><p>Compare the result with this release checksum:</p><div class="copy-row"><code id="checksum-value">c415b86b42a83b51c057bf58397fcdc2a55d659d4d8b8c8c9b2920192695713f</code><button type="button" class="quiet copy-command" data-copy="checksum-value">Copy</button></div><a href="https://github.com/prayagsoni-08/awe/releases/download/v1.0.0/awe-Setup-1.0.0-x64.exe.sha256" class="text-link">Download the checksum file</a></details></div>
+   </div>
+   <div class="install-browser">
+    <div class="step-label"><span>02</span> Browser extension</div><h3>Connect your browser</h3>
+    <div class="browser-tabs" role="group" aria-label="Choose browser"><button class="browser-tab active" type="button" data-browser="edge" aria-pressed="true">Microsoft Edge</button><button class="browser-tab" type="button" data-browser="chrome" aria-pressed="false">Google Chrome</button></div>
+    <div id="browser-guide"></div>
+   </div>
+  </div>
+  <div class="platform-roadmap" id="platforms"><div><h3>On macOS or Linux?</h3><p>Packaged installers for macOS and Linux aren't available yet. No release date has been announced. Tell us which platform you use or follow the releases on GitHub.</p></div><div class="roadmap-actions"><a class="button browser-install" href="https://github.com/prayagsoni-08/awe/issues/new?title=Platform%20support%20request" target="_blank" rel="noopener">Request platform support</a><a class="text-link" href="https://github.com/prayagsoni-08/awe/releases" target="_blank" rel="noopener">Follow releases</a></div></div>
+  <div class="install-links"><a href="https://github.com/prayagsoni-08/awe/releases" target="_blank" rel="noopener" class="text-link">All releases</a><a href="https://github.com/prayagsoni-08/awe#run-from-source" target="_blank" rel="noopener" class="text-link">Run from source</a><a href="https://github.com/prayagsoni-08/awe/issues/new" target="_blank" rel="noopener" class="text-link">Report an issue</a></div>
+ </div>
+</section>
+<section class="faq">
+ <div class="page faq-inner"><div><p class="kicker">Before you install</p><h2>Good to know.</h2><p>Something else you’re wondering about? <a href="https://github.com/prayagsoni-08/awe/issues" class="text-link" target="_blank" rel="noopener">Ask on GitHub.</a></p></div><div class="faq-list">
+  <details name="awe-faq" open><summary>Is awe free?</summary><p>Yes. awe is open source under the MIT License, with no subscription or account required.</p></details>
+  <details name="awe-faq"><summary>Does it work without the desktop app?</summary><p>No. The extension sends captures to the local awe desktop application, which must be running on the same computer. The desktop app itself can also accept notes, clipboard content and screenshots.</p></details>
+  <details name="awe-faq"><summary>Can I save content from PDFs?</summary><p>Yes, as a visible-region capture or copied selectable text. Built-in browser PDF viewers do not allow the normal floating selection button. Use the extension’s capture option or Alt+Shift+R. awe does not import an entire PDF or provide OCR.</p></details>
+  <details name="awe-faq"><summary>Which devices and browsers are supported?</summary><p>The published installer targets Windows 10/11 x64. Windows 10 has not been independently tested. Microsoft Edge has an official store listing; Chrome can use the extension through manual unpacked installation. Other desktop platforms are not offered as packaged installers in this release.</p></details>
+  <details name="awe-faq"><summary>What happens to my data?</summary><p>Your library resides in %APPDATA%\awe on Windows. It is stored locally, not encrypted by awe. Back up the entire data folder privately before upgrading or uninstalling. See the <a href="https://github.com/prayagsoni-08/awe/blob/main/PRIVACY.md" target="_blank" rel="noopener">privacy policy</a> for details.</p></details>
+ </div></div>
+</section>
+<section class="closing-cta"><div class="page closing-inner"><div><p class="kicker">Your next good discovery</p><h2>Worth keeping.</h2><p>Start with one useful capture. Build your own library from there.</p></div><div class="closing-actions"><a class="button primary" href="#install"><span class="windows" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Download for Windows</a><a class="text-link" href="https://github.com/prayagsoni-08/awe" target="_blank" rel="noopener">Star awe on GitHub</a></div></div></section>
+</main>
+<footer><div class="page footer-inner"><div><a href="#" class="wordmark"><img src="assets/awe-icon.png" alt="" width="34" height="34">awe<span>.</span></a><p>Made for the things worth keeping.</p></div><div class="footer-links"><a href="https://github.com/prayagsoni-08/awe" target="_blank" rel="noopener">Source code</a><a href="https://github.com/prayagsoni-08/awe/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/prayagsoni-08/awe/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/prayagsoni-08/awe/issues" target="_blank" rel="noopener">Feedback</a></div><p class="footer-credit">An open-source project by <a href="https://prayagsoni.pages.dev/" target="_blank" rel="noopener">Prayag Soni</a>.</p></div></footer>
+<dialog id="image-dialog" aria-labelledby="dialog-caption"><div class="dialog-head"><p id="dialog-caption"></p><button type="button" id="close-dialog" aria-label="Close screenshot">×</button></div><img id="dialog-image" alt=""></dialog>
+</body>
+</html>
